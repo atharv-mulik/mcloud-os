@@ -1,0 +1,30 @@
+# Environment & secrets
+.env
+.env.local
+*.env
+
+# Java / Maven
+backend/target/
+*.jar
+*.class
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/playwright-report/
+frontend/test-results/
+
+# Python / AI Service
+ai-service/.venv/
+ai-service/__pycache__/
+ai-service/**/__pycache__/
+*.pyc
+.pytest_cache/
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log

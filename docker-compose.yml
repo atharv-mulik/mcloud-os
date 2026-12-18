@@ -1,0 +1,52 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: mcloud-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-mcloud}
+      POSTGRES_USER: ${POSTGRES_USER:-mcloud}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-mcloud_dev_password}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - mcloud_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-mcloud} -d ${POSTGRES_DB:-mcloud}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: mcloud-redis
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  minio:
+    image: rustfs/rustfs:latest
+    container_name: mcloud-minio
+    environment:
+      RUSTFS_ACCESS_KEY: ${MINIO_ROOT_USER:-mcloud_minio}
+      RUSTFS_SECRET_KEY: ${MINIO_ROOT_PASSWORD:-mcloud_minio_secret}
+      RUSTFS_CONSOLE_ENABLE: "true"
+      RUSTFS_ADDRESS: ":9000"
+      RUSTFS_CONSOLE_ADDRESS: ":9001"
+    ports:
+      - "${MINIO_PORT:-9000}:9000"
+      - "${MINIO_CONSOLE_PORT:-9001}:9001"
+    volumes:
+      - mcloud_minio_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:9000/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  mcloud_pgdata:
+  mcloud_minio_data:
