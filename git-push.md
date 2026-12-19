@@ -43,7 +43,9 @@ git push -u origin main
 
 ## Step 4 — Verify on GitHub
 
-Refresh your GitHub repository page in the browser. You should see `backend/`, `ai-service/`, `frontend/`, `docs/`, `docker-compose.yml`, `PROJECT_START.md`, and `DEPLOY.md`.
+Refresh your GitHub repository page in the browser. You should see `backend/`, `ai-service/`, `frontend/`, `docs/`, `docker-compose.yml`, `PROJECT_START.md`, `DEPLOY.md`, and `git-push.md`.
+
+> **Security Note:** Your `.env` file (containing `GEMINI_API_KEY` and local secrets) is listed in `.gitignore`, so Git will **never** upload it to GitHub. When deploying to Render, paste `GEMINI_API_KEY` directly into Render's Environment Variables dashboard.
 
 ---
 

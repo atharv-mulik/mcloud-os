@@ -1,6 +1,6 @@
 # MCLOUD Tooling + Production OS — Complete Free-Tier Deployment Guide
 
-This guide walks you step-by-step through deploying the **entire MCLOUD OS platform** (Frontend, Spring Boot Backend, Python AI Service, PostgreSQL, Redis, and S3 Object Storage) for **$0 / Free** using free-tier cloud services and an OpenAI (or free OpenAI-compatible) LLM API.
+This guide walks you step-by-step through deploying the **entire MCLOUD OS platform** (Frontend, Spring Boot Backend, Python AI Service, PostgreSQL, Redis, and S3 Object Storage) for **$0 / Free** using free-tier cloud services and the **Google Gemini API**.
 
 ---
 
@@ -15,9 +15,9 @@ This guide walks you step-by-step through deploying the **entire MCLOUD OS platf
 | **Python AI Service (`ai-service`)** | **Render** (render.com) | Free Web Service (Docker), 512 MB RAM |
 | **Spring Boot Backend (`backend`)** | **Render** (render.com) or **Koyeb** (koyeb.com) | Free Web Service (Docker), 512 MB RAM |
 | **React Frontend (`frontend`)** | **Vercel** (vercel.com) | Free Hobby tier, global CDN, auto HTTPS |
-| **LLM API (Drawing Extraction)** | **OpenAI** (platform.openai.com) *or* **Groq / Gemini** (free OpenAI-compatible endpoint) | Free tier on Groq/Gemini; pay-as-you-go on OpenAI |
+| **LLM API (Drawing & PO Extraction)** | **Google Gemini API** (aistudio.google.com) | Free tier (`gemini-2.5-flash`) |
 
-> **Important Note on OpenAI API:** OpenAI itself requires billing credits after initial trial, **OR** you can use a **100% free OpenAI-compatible API** (such as **Google Gemini** or **Groq**) by setting `OPENAI_BASE_URL` and `OPENAI_MODEL` in the AI Service environment variables—no code changes needed.
+> **Security Tip:** Never paste or commit your `GEMINI_API_KEY` into GitHub code or Markdown files. Only add it inside Render's **Environment Variables** dashboard and your local gitignored `.env` file.
 
 ---
 
@@ -85,13 +85,8 @@ git push -u origin main
    - **Instance Type:** `Free`
 4. Add **Environment Variables**:
    - `AI_SERVICE_SHARED_SECRET`: generate a strong random string (save it—Spring Boot needs the exact same value)
-   - **Option A (OpenAI):**
-     - `OPENAI_API_KEY`: `sk-...`
-     - `OPENAI_MODEL`: `gpt-4o-mini`
-   - **Option B (100% Free LLM via Groq or Gemini OpenAI-compatible API):**
-     - `OPENAI_API_KEY`: `<your-groq-or-gemini-key>`
-     - `OPENAI_BASE_URL`: `https://api.groq.com/openai/v1` (or `https://generativelanguage.googleapis.com/v1beta/openai/`)
-     - `OPENAI_MODEL`: `llama-3.1-8b-instant` (or `gemini-2.0-flash`)
+   - `GEMINI_API_KEY`: `<your-google-gemini-api-key>`
+   - `GEMINI_MODEL`: `gemini-2.5-flash`
 5. Click **Create Web Service**.
 6. Once live, copy its URL (e.g. `https://mcloud-ai-service.onrender.com`) and verify `https://mcloud-ai-service.onrender.com/health` returns `{"status":"ok"}`.
 

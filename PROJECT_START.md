@@ -31,7 +31,7 @@ cd C:\Users\Atharv\.gemini\antigravity\scratch\mcloud-os
 Copy-Item .env.example .env
 ```
 
-*(Optional)* If you have an OpenAI API key for live LLM drawing extraction, open `.env` and set `OPENAI_API_KEY=sk-...`. If left blank, the AI service automatically uses its deterministic mock extractor.
+*(Optional)* To use live **Google Gemini API** for drawing & PO extraction, open `.env` and set `GEMINI_API_KEY=<your-gemini-key>`. If left blank, the AI service automatically uses its deterministic mock extractor.
 
 ---
 
